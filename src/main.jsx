@@ -5,9 +5,12 @@ import './style.css'
 
 const load = id => {
   try {
-    return Number(localStorage.getItem('best' + id)) || 0
+    const saved = localStorage.getItem('best' + id)
+    if (saved === null) return null
+    const score = Number(saved)
+    return Number.isFinite(score) ? score : null
   } catch {
-    return 0
+    return null
   }
 }
 
@@ -137,7 +140,7 @@ function Lesson({ id }) {
     .join(' ')
 
   const done = score => {
-    const newBest = Math.max(score, best)
+    const newBest = Math.max(score, best ?? 0)
     setBest(newBest)
     try {
       localStorage.setItem('best' + id, newBest)
@@ -201,7 +204,7 @@ function Lesson({ id }) {
       ) : (
         <>
           <Quiz quiz={quiz} onDone={done} lessonHint={lessonHint} />
-          <p>أحسن نتيجة: {best} / {quiz.length}</p>
+          <p>أحسن نتيجة: {best ?? '—'} / {quiz.length}</p>
         </>
       )}
     </>
@@ -219,52 +222,91 @@ const colors = [
   '#b01f6b',
 ]
 
+const topicLessonIds = [
+  [3, 4, 5, 6, 7, 8, 9, 10, 11],
+  [2, 12, 13, 14, 15, 16, 17],
+  [18, 19, 20, 21, 22],
+  [1, 23, 24, 25, 26, 27, 28, 29, 30],
+  [31, 32, 33, 34, 10],
+  [35, 36, 37, 38, 39, 40, 41, 42],
+  [43, 44, 45, 46, 47, 48, 49],
+  [50, 51, 52, 53, 54],
+]
+
 function Home() {
   const [line, setLine] = useState(0)
   const [name, list] = topics[line]
   const stations = list.split(' · ')
+  const lessonIds = topicLessonIds[line]
+  const savedResults = lessonIds.filter(id => id && load(id) !== null).length
 
   return (
     <>
       <div className="sign">
-        <h1>Deutsch-Metro</h1>
-        <span>الكرامير بالدارجة</span>
+        <div>
+          <h1>Deutsch-Metro</h1>
+          <span>الكرامير بالدارجة</span>
+        </div>
+        <span className="brand-mark" aria-hidden="true">DE <b>↔</b> Darija</span>
       </div>
-      <p>كل محور خط، وكل درس محطة. ختار الخط:</p>
-      <div className="lines">
-        {topics.map(([topicName], index) => (
-          <button
-            key={topicName}
-            style={{ '--c': colors[index] }}
-            aria-pressed={index === line}
-            onClick={() => setLine(index)}
-          >
-            <b>M{index + 1}</b>
-            <De>{topicName}</De>
-          </button>
-        ))}
+      <section className="map-intro" aria-labelledby="map-title">
+        <p className="eyebrow">رحلتك فالألمانية</p>
+        <h2 id="map-title">تعلم محطة بمحطة</h2>
+        <p>كل محور خط، وكل درس محطة. اختار الخط اللي بغيتي تبدا به.</p>
+      </section>
+
+      <section className="topic-picker" aria-labelledby="topics-title">
+        <div className="section-heading">
+          <h2 id="topics-title">خطوط الكرامير</h2>
+          <span>اختار محور</span>
+        </div>
+        <div className="lines">
+          {topics.map(([topicName], index) => (
+            <button
+              key={topicName}
+              style={{ '--c': colors[index] }}
+              aria-pressed={index === line}
+              onClick={() => setLine(index)}
+            >
+              <b>M{index + 1}</b>
+              <De>{topicName}</De>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section
+        className="route-overview"
+        style={{ '--c': colors[line] }}
+        aria-labelledby="route-title"
+      >
+        <div className="route-heading">
+          <span className="route-code">M{line + 1}</span>
+          <div>
+            <p className="eyebrow">الخط المختار</p>
+            <h2 id="route-title"><De>{name}</De></h2>
+          </div>
+        </div>
+        <div className="route-progress">
+          <div>
+            <span>محطات عندها نتيجة محفوظة</span>
+            <strong>{savedResults} / {stations.length}</strong>
+          </div>
+          <progress
+            value={savedResults}
+            max={stations.length}
+            aria-label={`نتائج محفوظة في ${savedResults} من ${stations.length} محطة`}
+          />
+        </div>
+      </section>
+
+      <div className="station-heading">
+        <h2>خريطة المحطات</h2>
+        <span>{stations.length} محطات</span>
       </div>
-      <h2><De>{`M${line + 1} ${name}`}</De></h2>
       <ol className="track" dir="ltr" style={{ '--c': colors[line] }}>
         {stations.map((station, index) => {
-          const id =
-            line === 0
-              ? 3 + index
-              : line === 1
-                ? [2, 12, 13, 14, 15, 16, 17][index]
-                : line === 2
-                  ? 18 + index
-                  : line === 3
-                    ? [1, 23, 24, 25, 26, 27, 28, 29, 30][index]
-                    : line === 4
-                      ? [31, 32, 33, 34, 10][index]
-                      : line === 5
-                        ? 35 + index
-                        : line === 6
-                          ? 43 + index
-                          : line === 7
-                            ? 50 + index
-                            : 0
+          const id = lessonIds[index] || 0
           const best = id ? load(id) : 0
           const change = station.startsWith('Verben mit')
 
@@ -274,9 +316,9 @@ function Home() {
                 <a href={`#dars-${id}`}>
                   <strong>{station} 🚇</strong>
                   <small dir="rtl">
-                    {best
-                      ? `أحسن نتيجة: ${best} / ${lessons[id].quiz.length}`
-                      : 'دخل للدرس'}
+                    {best !== null
+                      ? `أفضل نتيجة: ${best} / ${lessons[id].quiz.length}`
+                      : 'بدا هاد المحطة'}
                   </small>
                 </a>
               ) : (
