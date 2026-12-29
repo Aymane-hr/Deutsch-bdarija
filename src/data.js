@@ -12,27 +12,27 @@ export const parts=[
 {t:'تصريف Präsens',p:'حيد en من المصدر وزيد النهاية. إلا سالا الجذر بـ t ولا d كنزيدو e. مع s, ß, z كياخد du غير t.',h:['الضمير','lernen','arbeiten'],r:[['ich','lerne','arbeite'],['du','lernst','arbeitest'],['er / sie / es','lernt','arbeitet'],['wir','lernen','arbeiten'],['ihr','lernt','arbeitet'],['sie / Sie','lernen','arbeiten']]},
 {t:'sein و haben',p:'هادو خاصك تحفظهم.',h:['الضمير','sein','haben'],r:[['ich','bin','habe'],['du','bist','hast'],['er / sie / es','ist','hat'],['wir','sind','haben'],['ihr','seid','habt'],['sie / Sie','sind','haben']]}]
 export const quiz=[
-{q:'Ich ___ Deutsch.',o:['lernst','lerne','lernt'],a:['lerne']},
-{q:'Du ___ in Fes.',o:['wohnst','wohnt','wohne'],a:['wohnst']},
-{q:'Er ___ heute. (arbeiten)',o:['arbeitt','arbeitet','arbeitest'],a:['arbeitet']},
-{q:'Ihr ___ sehr nett.',o:['sind','seid','bist'],a:['seid']},
-{q:'Wir ___ Freunde. (sein)',a:['sind']},
-{q:'___ du Zeit? (haben)',a:['hast']},
-{q:'Du ___ gern. (tanzen)',a:['tanzt']},
-{q:'ترجم: عندي خو.',a:['ich habe einen bruder']}]
+{q:'Ich ___ Deutsch.',o:['lernst','lerne','lernt'],a:['lerne'],explanation:'مع ich، الفعل ف Präsens كيسالي غالبا بـ e: ich lerne.'},
+{q:'Du ___ in Fes.',o:['wohnst','wohnt','wohne'],a:['wohnst'],explanation:'مع du كنزيدو -st لجذر الفعل: wohnen كتولي wohnst.'},
+{q:'Er ___ heute. (arbeiten)',o:['arbeitt','arbeitet','arbeitest'],a:['arbeitet'],explanation:'جذر arbeiten كيسالي بـ t، لذلك كنزيدو e قبل النهاية: er arbeitet.'},
+{q:'Ihr ___ sehr nett.',o:['sind','seid','bist'],a:['seid'],explanation:'الفعل sein شاذ: الصيغة ديالو مع ihr هي seid.'},
+{q:'Wir ___ Freunde. (sein)',a:['sind'],explanation:'الفعل sein شاذ، والصيغة ديالو مع wir هي sind.'},
+{q:'___ du Zeit? (haben)',a:['hast'],explanation:'haben شاذ مع du: كتولي hast، والسؤال كيبدا بالفعل.'},
+{q:'Du ___ gern. (tanzen)',a:['tanzt'],explanation:'الجذر ديال tanzen كيسالي بـ z، لذلك مع du كنزيدو غير -t: tanzt.'},
+{q:'ترجم: عندي خو.',a:['ich habe einen bruder'],explanation:'كنقولو ich habe. Bruder مذكر ومفعول به، لذلك أداة النكرة كتولي einen.'}]
 export const parts2=[
 {t:'der / die / das',p:'كل اسم ف الألمانية عندو جنس، وكيتكتب ديما بحرف كبير. حفظ الاسم ديما مع الأداة ديالو.',h:['الأداة','الجنس','مثال'],r:[['der','مذكر (Maskulinum)','der Tisch'],['die','مؤنث (Femininum)','die Lampe'],['das','محايد (Neutrum)','das Buch']]},
 {t:'علامات كتعاونك',p:'هادي قواعد على حساب آخر الكلمة ولا نوعها. اللي ما داخلش فيها خاصك تحفظو.',h:['الأداة','العلامة','مثال'],r:[['die','ung, heit, keit, schaft, ion','die Zeitung'],['das','chen, lein','das Mädchen'],['der','الأيام، الشهور، الفصول','der Montag']]},
 {t:'الجمع',p:'ف الجمع الأداة ديما die (ف Nominativ). ولكن شكل الجمع كيتبدل، حفظو مع الاسم.',h:['النهاية','المفرد','الجمع'],r:[['e','der Tisch','die Tische'],['er','das Kind','die Kinder'],['n / en','die Frau','die Frauen'],['s','das Auto','die Autos'],['بلا نهاية','der Lehrer','die Lehrer'],['Umlaut','der Apfel','die Äpfel']]}]
 export const quiz2=[
-{q:'___ Tisch',o:['die','der','das'],a:['der']},
-{q:'___ Zeitung',o:['die','das','der'],a:['die']},
-{q:'___ Mädchen',o:['die','der','das'],a:['das']},
-{q:'___ Montag',o:['das','der','die'],a:['der']},
-{q:'الجمع ديال das Kind',o:['die Kinde','die Kinder','die Kinds'],a:['die Kinder']},
-{q:'الجمع ديال die Frau',a:['die Frauen']},
-{q:'الجمع ديال das Auto',a:['die Autos']},
-{q:'الجمع ديال der Apfel',a:['die Äpfel']}]
+{q:'___ Tisch',o:['die','der','das'],a:['der'],explanation:'Tisch اسم مذكر، وكنحفظو الاسم مع الأداة: der Tisch.'},
+{q:'___ Zeitung',o:['die','das','der'],a:['die'],explanation:'الأسماء اللي كيساليو بـ -ung غالبا مؤنثة: die Zeitung.'},
+{q:'___ Mädchen',o:['die','der','das'],a:['das'],explanation:'الأسماء اللي كيساليو بـ -chen محايدة ديما: das Mädchen.'},
+{q:'___ Montag',o:['das','der','die'],a:['der'],explanation:'أيام الأسبوع مذكرة فالألمانية: der Montag.'},
+{q:'الجمع ديال das Kind',o:['die Kinde','die Kinder','die Kinds'],a:['die Kinder'],explanation:'جمع Kind غير منتظم: Kinder، وأداة الجمع هي die.'},
+{q:'الجمع ديال die Frau',a:['die Frauen'],explanation:'جمع Frau هو Frauen؛ فالجمع الأداة كتكون die.'},
+{q:'الجمع ديال das Auto',a:['die Autos'],explanation:'Auto كيجمع بـ -s: Autos، وأداة الجمع هي die.'},
+{q:'الجمع ديال der Apfel',a:['die Äpfel'],explanation:'جمع Apfel كيتبدل فيه الحرف a لـ ä: Äpfel، وأداة الجمع هي die.'}]
 export const lessons={1:{parts,quiz},2:{parts:parts2,quiz:quiz2}}
 export const parts3=[
 {t:'الأفعال العادية',p:'regelmäßig: الجذر ما كيتبدلش. حيد en وزيد النهاية: e, st, t, en, t, en. إلا سالا الجذر بـ t ولا d كنزيدو e.',h:['الضمير','machen','warten'],r:[['ich','mache','warte'],['du','machst','wartest'],['er / sie / es','macht','wartet'],['wir','machen','warten'],['ihr','macht','wartet'],['sie / Sie','machen','warten']]},
@@ -40,14 +40,14 @@ export const parts3=[
 {t:'trennbar',p:'الأفعال المنفصلة: البادئة كتمشي لآخر الجملة. من البادئات: ab, an, auf, aus, ein, mit, zu.',h:['المصدر','المعنى','مثال'],r:[['aufstehen','ناض','Ich stehe um 7 Uhr auf.'],['einkaufen','تقدى','Er kauft heute ein.'],['anrufen','عيط','Du rufst mich an.']]},
 {t:'untrennbar',p:'أفعال ما كتنفصلش. بادئاتها: be, emp, ent, er, ge, miss, ver, zer.',h:['المصدر','المعنى','مثال'],r:[['verstehen','فهم','Ich verstehe dich.'],['bezahlen','خلص','Er bezahlt das Essen.'],['bekommen','توصل بشي حاجة','Wir bekommen Post.']]}]
 export const quiz3=[
-{q:'Du ___ viel. (machen)',o:['machst','macht','mache'],a:['machst']},
-{q:'Er ___ Bus. (fahren)',o:['fahrt','fährt','fährst'],a:['fährt']},
-{q:'Ich ___ um 7 Uhr ___. (aufstehen)',o:['aufstehe / —','stehe / auf','stehst / auf'],a:['stehe / auf']},
-{q:'Er ___ das Essen. (bezahlen)',o:['zahlt be','bezahlt','bezahlst'],a:['bezahlt']},
-{q:'Du ___ Deutsch. (sprechen)',a:['sprichst']},
-{q:'Er ___ ein Buch. (lesen)',a:['liest']},
-{q:'Ihr ___ lange. (warten)',a:['wartet']},
-{q:'Sie (هي) kauft heute ___. (einkaufen)',a:['ein']}]
+{q:'Du ___ viel. (machen)',o:['machst','macht','mache'],a:['machst'],explanation:'machen فعل عادي؛ مع du كنزيدو -st للجذر: du machst.'},
+{q:'Er ___ Bus. (fahren)',o:['fahrt','fährt','fährst'],a:['fährt'],explanation:'fahren فعل شاذ، والحركة a كتولي ä مع er/sie/es: er fährt.'},
+{q:'Ich ___ um 7 Uhr ___. (aufstehen)',o:['aufstehe / —','stehe / auf','stehst / auf'],a:['stehe / auf'],explanation:'aufstehen فعل منفصل: كنصرفو stehen، وكنحطو auf فآخر الجملة.'},
+{q:'Er ___ das Essen. (bezahlen)',o:['zahlt be','bezahlt','bezahlst'],a:['bezahlt'],explanation:'be- بادئة ما كتتفصلش؛ الفعل كيبقى bezahlt.'},
+{q:'Du ___ Deutsch. (sprechen)',a:['sprichst'],explanation:'sprechen فعل شاذ، والحركة e كتولي i مع du: du sprichst.'},
+{q:'Er ___ ein Buch. (lesen)',a:['liest'],explanation:'lesen فعل شاذ، والحركة e كتولي ie مع er/sie/es: er liest.'},
+{q:'Ihr ___ lange. (warten)',a:['wartet'],explanation:'جذر warten كيسالي بـ t؛ كنزيدو e قبل نهاية ihr: ihr wartet.'},
+{q:'Sie (هي) kauft heute ___. (einkaufen)',a:['ein'],explanation:'einkaufen فعل منفصل: الفعل المصرف kauft، والبادئة ein كتمشي لآخر الجملة.'}]
 lessons[3]={parts:parts3,quiz:quiz3}
 const P=(t,p,h,r)=>({t,p,h:h.split('|'),r:r.split(';').map(x=>x.split('|'))})
 const Q=(...l)=>l.map(([q,a,...w],i)=>{if(!w.length)return{q,a:[a]};const o=[...w];o.splice(i%(o.length+1),0,a);return{q,o,a:[a]}})

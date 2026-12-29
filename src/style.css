@@ -40,6 +40,9 @@ button.bad:not(.good){border-color:var(--red);color:var(--red)}
 .type{display:flex;gap:.5rem}.type input{flex:1;min-width:0}
 .feedback{background:var(--soft);border-radius:16px;padding:.5rem 1rem 1rem;margin-top:1rem;font-weight:800}
 .ok{color:var(--go)}.no{color:var(--red)}
+.explanation{color:var(--ink);font-weight:400;line-height:1.6}
+.explanation summary{cursor:pointer;font-weight:600}
+.explanation p{margin-bottom:0}
 :root{--go:#1460a8;--edge:#0c426f}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--go:#7cc0ff;--edge:#4b86bd}}
 :root[data-theme=dark]{--go:#7cc0ff;--edge:#4b86bd}
